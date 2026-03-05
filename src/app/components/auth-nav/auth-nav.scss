@@ -1,0 +1,21 @@
+a {
+  color: #fff !important;
+}
+.navbar {
+  background-color: #ef6c00;
+  .logo {
+    font-size: 1.6rem;
+    font-weight: 600;
+
+    font-family: "Lobster", cursive;
+  }
+  li {
+    margin: 5px 25px;
+    a {
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 500;
+    }
+  }
+  
+}

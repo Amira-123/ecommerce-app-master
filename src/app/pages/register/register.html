@@ -1,0 +1,102 @@
+<div class="box d-flex mt-5">
+  <div class="image-section w-50">
+    <div class="layer d-flex flex-column justify-content-center px-5 text-white ">
+      <h2>Looks like you're new here!</h2>
+      <p>Join our group in few minutes! Sign up with your account to get
+         started
+      </p>
+    </div>
+  </div>
+  <div class="content">
+    <div class="d-flex justify-content-between position-relative">
+      <h1>SignUp</h1>
+    </div>
+    <form [formGroup]="registerainForm" (ngSubmit)="registerForm($event)" >
+      <label> User Name</label>
+      <mat-form-field class="w-100" appearance="outline">
+        <input matInput required formControlName="username" />
+      </mat-form-field>
+      <!--  best way to built in validation -->
+    
+      <div>
+        @if(getControl('username')?.touched && getControl('username')?.invalid){
+        @if(getControl('username')?.errors?.['required']){
+        <mat-error> userusername is requird** </mat-error> }
+        @if(getControl('username')?.errors?.['minlength']){
+        <mat-error class="text-danger">min length is 3</mat-error>
+        }
+        @if(getControl('username')?.errors?.['maxlength']){
+        <mat-error class="text-danger">min length is 15</mat-error>
+        }
+    
+        }
+      </div>
+    
+      <!------------ Email ------------->
+      <label> Email Address</label>
+      <mat-form-field class="w-100 " appearance="outline">
+        <input matInput required formControlName="email" />
+       
+      </mat-form-field>
+       <div>
+        @if(getControl('email')?.touched && getControl('email')?.invalid){
+        @if(getControl('email')?.errors?.['required']){
+        <mat-error> Email is requird** </mat-error> }
+        
+        @if(getControl('email')?.errors?.['email']){
+        <mat-error class="text-danger">must enter valid Email**</mat-error> }
+        
+        }
+      </div>
+      <!------------ password ------------->
+      <label>Password</label>
+      <mat-form-field class="w-100" appearance="outline">
+        <input matInput formControlName="password" [type]="hide ? 'password' : 'text'" />
+        <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hide">
+          <mat-icon>{{ hide ? "visibility_off" : "visibility" }}</mat-icon>
+        </button>
+        <!-- <mat-error *ngIf="password?.errors?.['required']">  must enter your password** </mat-error> -->
+      </mat-form-field>
+       <div>
+        @if(getControl('password')?.touched && getControl('password')?.invalid){
+        @if(getControl('password')?.errors?.['required']){
+        <mat-error> Password is requird** </mat-error> }
+       
+    
+        }
+      </div>
+      <!------------ password ------------->
+      <label>Confirm Password</label>
+      <mat-form-field class="w-100" appearance="outline">
+        <input matInput formControlName="confirmPassword" [type]="hide ? 'password' : 'text'" />
+        <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hide">
+          <mat-icon>{{ hide ? "visibility_off" : "visibility" }}</mat-icon>
+        </button>
+       
+        <!-- <mat-hint *ngIf="registerainForm.hasError('notmatch')"> must match password</mat-hint> -->
+      </mat-form-field>
+       <div>
+        @if(getControl('confirmPassword')?.touched && getControl('confirmPassword')?.invalid){
+        @if(getControl('confirmPassword')?.errors?.['required']){
+        <mat-error>confirm password is requird**** </mat-error>
+       }
+
+       }
+              <!-- cross field validations -->
+                 @if (registerainForm.errors?.['misMatch']) {
+                     <mat-error class="text-danger">confirm password must match password</mat-error>
+                 }
+      </div>
+      <div class="w-100 mt-2 mb-2">
+        <!-- [ngClass]="{'validStyle' : registerainForm.valid}" -->
+        <button class="w-100 py-1" mat-raised-button type="submit" [disabled]="registerainForm.invalid">signup</button>
+      </div>
+    </form>
+    <div class="text-center register">
+      <p>Already have an account ? <a routerLink="/auth/">login</a>
+      </p>
+    </div>
+  </div>
+</div>
